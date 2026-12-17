@@ -32,6 +32,7 @@ Contact: Brian Stalder.
 | `build_frame_index.py`, `build_unit_history.py` | archive index, camera body/lens per night | yes |
 | `allsky_reduce.py` | per-frame reduction (the only step that reads raw frames) | yes |
 | `allsky_raw.py` | raw-frame metadata: EXIF of CR2 / CR3 / JPEG under one set of names, black level by camera model | — |
+| `allsky_live.py` | live reduction, one frame at a time as it arrives: the standard and deep indices, the deep extinction and an extinction per NSIDE-8 cell, scored against the models already built; used by the rapid analysis all-sky cloud monitor | yes |
 | `regate_frames.py`, `build_completeness.py`, `cloud_metric.py`, `build_index_tables.py` | standard cloud index | yes |
 | `deep_match.py`, `build_completeness_deep.py`, `cloud_metric_deep.py`, `build_deep_tables.py` | deep cloud index | yes |
 | `finalize_rerun.sh`, `finalize_deep.sh`, `follow_night.sh`, `run_nights.sbatch` | drivers (manual, USDF Slurm) | replace with DM orchestration |
