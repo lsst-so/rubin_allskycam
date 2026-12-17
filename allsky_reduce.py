@@ -589,12 +589,18 @@ class Reducer:
         sd = np.full((ny, nx), std, np.float32)
         sd[:gy8, :gx8] = ndimage.zoom(loc, 8, order=1)[:gy8, :gx8]
         sd = np.maximum(sd, 0.6 * std)
-        src = DAOStarFinder(fwhm=4.0, threshold=5.0, **DAO_SHAPE)(hp_img / sd)
+        # min_separation=0: photutils 3 changed its default from 0 to 2.5 FWHM, which drops close pairs
+        src = DAOStarFinder(fwhm=4.0, threshold=5.0, min_separation=0, **DAO_SHAPE)(
+            hp_img / sd
+        )
         if src is None or len(src) == 0:
             stars = np.zeros((0, 7))
             sat_star = np.zeros(0, bool)
         else:
-            src = src.to_pandas()
+            # photutils 3 names the centroids x_centroid / y_centroid
+            src = src.to_pandas().rename(
+                columns={"x_centroid": "xcentroid", "y_centroid": "ycentroid"}
+            )
             xi = np.clip(np.round(src.xcentroid.values).astype(int), 0, nx - 1)
             yi = np.clip(np.round(src.ycentroid.values).astype(int), 0, ny - 1)
             src["flux"] = (
