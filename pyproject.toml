@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "rubin-allskycam"
 version = "0.7.0"
@@ -25,3 +29,15 @@ dependencies = [
 # render_cam_dream.py, fetch_night_demo.py; rerun_notebooks.sh
 viz = ["matplotlib>=3.10"]
 notebooks = ["nbclient>=0.10", "nbformat>=5.10"]
+
+[tool.setuptools]
+py-modules = [
+    "allsky_paths",
+    "allsky_raw",
+    "allsky_units",
+    "allsky_reduce",
+    "deep_match",
+    "cloud_metric",
+    "cloud_metric_deep",
+    "allsky_live",
+]

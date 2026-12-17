@@ -44,7 +44,7 @@ Contact: Brian Stalder.
 | `fetch_night_demo.py`, `render_cam_dream.py` | side-by-side allskycam/DREAM frames and movies | optional (viz) |
 | `rerun_notebooks.sh` | re-executes the two ROSP-11 notebooks | analysis side |
 
-The scripts are flat modules that import each other (`from allsky_reduce import ...`), so run them from the repository root with `python3 -E` (not `-P`, which drops the script directory from `sys.path`). `pyproject.toml` lists the dependencies; the repository is not yet an installable package (issue 8).
+The scripts are flat modules that import each other (`from allsky_reduce import ...`), so run them from the repository root with `python3 -E` (not `-P`, which drops the script directory from `sys.path`). `pyproject.toml` lists the dependencies and installs the modules a live reduction imports (`allsky_paths`, `allsky_raw`, `allsky_units`, `allsky_reduce`, `deep_match`, `cloud_metric`, `cloud_metric_deep`, `allsky_live`) as top-level modules with `pip install --no-deps .`; the batch scripts still run from the repository root.
 
 ## Configuration
 
